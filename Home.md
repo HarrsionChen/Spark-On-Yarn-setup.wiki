@@ -1,5 +1,5 @@
 Welcome to the Spark-On-Yarn-setup wiki!
-Spark On YARN 集群安装部署
+# Spark On YARN 集群安装部署
 Spark是UC Berkeley AMP lab所开源的类Hadoop MapReduce的通用的并行计算框架，Spark基于map reduce算法实现的分布式计算，拥有Hadoop MapReduce所具有的优点；但不同于MapReduce的是Job中间输出和结果可以保存在内存中，从而不再需要读写HDFS。Spark 官方提供了三种集群部署方案： Standalone, Mesos, YARN。本文主要讲述结合 YARN 的部署方案。
 软件环境：
 CentOS 6.5
