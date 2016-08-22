@@ -5,11 +5,11 @@ Spark是UC Berkeley AMP lab所开源的类Hadoop MapReduce的通用的并行计�
 CentOS 6.5
 Hadoop: 2.6.0
 Spark: 1.6.2
-0．写在前面
+## 0．写在前面
 为了避免权限问题带来不必要的麻烦，本例中的演示均为非 root 权限；为了方便后续主机之间文件传输方便，在所有的主机上为spark环境部署单独建立用户（本例中用户名为hongbang，用户的添加可以参考网络教程，为使用方便，建议密码的设立也统一一下）；将环境统一部署到/home/hongbang/workspace/spark下；
 规范：
 名称：本文中案例实施时，slave写成了slaver，但是文档中除了图片展示以外都改成slave.
-1. 环境准备
+## 1. 环境准备
 修改主机名
 我们将搭建1个master，2个slave的集群方案。首先修改主机名vi /etc/sysconfig/network，在master上修改为master，其中一个slave上修改为slave1，另一个同理。(注意，这个是Centos上修改方法，其它操作系统可能会有所不同，检验是否生效可以通过重启后输入hostname命令，查看主机名是否为我们更改后的名称)。
 配置hosts
@@ -56,7 +56,7 @@ export PATH=$PATH:$SCALA_HOME/bin
 $ source /etc/profile   #生效环境变量
 $ scala -version        #如果打印出如下版本信息，则说明安装成功
 Scala code runner version 2.11.6 -- Copyright 2002-2013, LAMP/EPFL
-2.安装配置 Hadoop YARN
+## 2.安装配置 Hadoop YARN
 下载解压
 从官网下载 hadoop2.6.0 版本。
 同样我们在~/workspace/spark中解压
@@ -167,7 +167,7 @@ $ jps   #run on slaves
 1962 DataNode
 或者在浏览器中输入 http://master:8088 (浏览器主机非master，通过ip访问)，应该有 hadoop 的管理界面出来了，并能看到 slave1 和 slave2 节点。如果又发现缺少进程未启动，请到logs下查看详情，并结合情况上网查询解决方案。
  
-3.Spark安装
+## 3.Spark安装
 下载解压
 进入官方下载地址下载Spark。我下载的是 spark-1.6.2-bin-hadoop2.6.tgz
 在~/workspace/spark目录下解压
@@ -220,7 +220,7 @@ $jps
 3231 NodeManager
 进入Spark的Web管理页面： http://master:9090（注意端口号）
  
-4.基础运维常用命令集与介绍
+## 4.基础运维常用命令集与介绍
 Hadoop启动
 在hadoop的配置没有更改的情况下，可以跳过Namenode格式化步骤。start-dfs.sh 启动hadoop dfs
 start-yarn.sh  启动hadoop yarn
@@ -231,7 +231,7 @@ sbin/start-yarn.sh               #启动yarn
 Spark启动
 cd ~/workspace/spark/spark-1.6.2     #进入spark目录
 sbin/start-all.sh
-5.配置优化
+## 5.配置优化
 Spark开发中，具体采用什么调优方法去优化性能，需要根据具体算法和实现而定，适合某个问题的方法不一定就适合其他问题。以下仅列出部分调优经验，更多的调优方法可以参考官方文档中的 Configuration 和 Tuning 部分。
 配置项的使用
 根据不同问题，调整不同的配置项参数，是比较基本的调优方案。配置项可以在脚本文件中添加，也可以在代码中添加。如果是在代码中添加，则需要在 SparkContext 定义之前进行配置项的修改，例如：
